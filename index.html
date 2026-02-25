@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0c;
+        }
+
+        /* Fixed background collage */
+        #photo-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0c 100%);
+        }
+
+        .scattered-photo {
+            position: absolute;
+            width: 200px;
+            height: auto;
+            padding: 10px 10px 35px 10px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border-radius: 2px;
+            opacity: 0.85; /* High visibility so you can see them clearly */
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+
+        .scattered-photo img {
+            width: 100%;
+            height: 140px;
+            display: block;
+            object-fit: cover;
+            background: #222;
+        }
+
+        /* Fallback styling if image fails to load */
+        .img-error-placeholder {
+            width: 100%;
+            height: 140px;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 10px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .visual-novel-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .glass-box {
+            background: rgba(15, 15, 25, 0.88);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            color: white;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .content-area {
+            overflow-y: auto;
+            padding: 40px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #e0ccff;
+        }
+
+        .serif-text {
+            font-family: 'Lora', serif;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-glow {
+            transition: all 0.3s ease;
+            background: rgba(139, 92, 246, 0.4);
+            border: 1px solid rgba(139, 92, 246, 0.6);
+            cursor: pointer;
+        }
+        .btn-glow:hover {
+            background: rgba(139, 92, 246, 0.6);
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 640px) {
+            .scattered-photo { width: 140px; padding: 6px 6px 24px 6px; }
+            .scattered-photo img { height: 100px; }
+            .content-area { padding: 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="photo-canvas"></div>
+
+    <div class="visual-novel-container">
+        <div id="page1" class="glass-box">
+            <div class="content-area text-center">
+                <h2 class="handwritten mb-8 text-4xl">To my friends...</h2>
+                <div class="space-y-6 text-gray-200 font-light text-sm md:text-base">
+                    <p>First wrote on paper 4 years ago when i left school, then made its digital copy 2 years ago but don't know why never prefer sending this may be because i don't usually prefer to show my real emotions.</p>
+                    <p>Thinking back i don't remember actually saying bye to you all properly, maybe because my mind wasn't ready to say bye. But now i decided to rewrite it inspired by old msg and this time actually sending it.</p>
+                    <p>It don't really make any sense or have any purpose, just write what was in my heart. Read it with heart not mind, take deep breath and read in silence with patience.</p>
+                    <p class="serif-text italic text-indigo-300">Still feeling unsettling thinking that i really send this...</p>
+                    <p>Please tell me if you found it awkward or foolish, so that i don't do that again with someone else.</p>
+                </div>
+                <div class="mt-10">
+                    <button onclick="nextPage()" class="btn-glow px-10 py-3 rounded-full text-white font-medium tracking-widest uppercase text-xs">
+                        Open the Letter
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page2" class="glass-box hidden">
+            <div class="content-area">
+                <div class="max-w-2xl mx-auto space-y-8 pb-10">
+                    <p class="text-indigo-400 uppercase tracking-widest text-xs font-bold">The Message</p>
+                    
+                    <p>OKAY so i don't know how i am writing this but for once i think i can fully express my feeling without any boundary just for you all, plz don't show or share with others even my brain don't know i wrote this until very few last lines.</p>
+                    
+                    <p>All i am going to say is my best try to conclude all my emotions in words, i know i can't describe feeling in words, I can only feel them. I just want to thank you all for being there with me when ever i needed, i don't know how much you know me or how much you understand me but I want to tell you that i don't have many friends, only people i can call friend are you all.</p>
+
+                    <p>i don't know how much i mean to you, how much care about me or think about, but just wanted to tell you that for me you are only one of those who i can think of as a friend, of course i meet new people after you and many before you, maybe some become my friend but slowly they all forgot me i never get this much connected to them.</p>
+
+                    <p>i don't know how long you will remember me but just want to tell you that if i look at happy moment of my school life i don find any without you all. One person sitting with me so long that no else ever, i want to tell him no other person in this world have sited with me as much did not even closer even after 4 years in different school from you, just want to tell you all confidence i have today is because of you.</p>
+
+                    <p>Then specially don't know how 2 people coming randomly at very last classes of my very first school become so close to me in just few month that now i really have some happy memories of school because of them.</p>
+
+                    <p>May be you will be feeling how dumb i am or how stupid i am or you just didn't read till here thinking of it as a boring passage, even in that case I will feel relief that i gather my courage and told u what i feel, don't know how much i can explain with words but just want to thank you for my only happy memory of school life because rest of the time i felt like i was surviving.</p>
+
+                    <p>i don't know how you felt about me reading, if felt disgusted or something just forgot you ever read this but please just don't change how you think about me. Part of me knows one day you all will also forgot me as i am the one having memory only with you all but surely have many more peoples with you. I know you have many other worlds don't know if i am part any of your world but i only have one world in which you are the main characters.</p>
+
+                    <p>Surely you didn't have reason to remember me but for me forgetting you all means deleting all my happy memory from first 18 years. I not stopping you from making new memory and forgetting me(used to live alone and forgotten), but want to tell you that there is no chance i will forgot you, don't want you to share your happiness with me but whenever you feel alone, hurt, sad or tensed about something don't hesitate even for a second i am always there for you, I not going to judge you, I will understand you. If you ever feel alone remember i am always here for you.</p>
+
+                    <p>Sorry if you find it over dramatic or emotional but I decide to write it directly from heart not allowing mind to make it sensible, normally don't show this side of me to other for them its my weakness but i know you will understand, i know words can't express any of the feel or tears but most i can say is thank you very much for both staying with me and reading all this nonsense.</p>
+
+                    <div class="border-t border-white/20 pt-8 mt-8">
+                        <p class="italic text-gray-400">Want to say a lot more but stupid mind interrupted saying that none of you will read this... don't know why writing this long passage for specific people yet don't mention there name, may be all this time i was not writing i was talking to you like you are right in front of me.</p>
+                        
+                        <p class="mt-6 font-semibold">But still giving more clarity:</p>
+                        <ul class="list-none space-y-2 mt-2 text-indigo-300">
+                            <li>• Shivang Raina (Boy responsible for my confidence)</li>
+                            <li>• Megha & Abaa</li>
+                        </ul>
+
+                        <div class="mt-12 text-right">
+                            <p class="text-sm opacity-70">Feeling of soul woven in words by heart...</p>
+                            <p class="handwritten text-4xl mt-2">Rohit</p>
+                        </div>
+
+                        <div class="mt-10 bg-indigo-900/20 p-4 rounded-lg text-xs italic text-gray-400 border border-indigo-500/10">
+                            <strong>Disclaimer:</strong> Even if you find it boring or thinking of making fun of me or this msg pls pls just don't do that i didn't allow my heart to say much, please just don't mock him already feeling little silly writing this.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * IMPORTANT:
+         * To make your images visible, upload your screenshots to a site like postimages.org
+         * and replace the "Screenshot...jpg" names below with the "Direct Link" URLs.
+         */
+        const photoData = [
+            { id: 1, src: 'Screenshot 2026-02-26 025404.jpg', label: 'Memory 1' },
+            { id: 2, src: 'Screenshot 2026-02-26 025419.jpg', label: 'Memory 2' },
+            { id: 3, src: 'Screenshot 2026-02-26 025439.png', label: 'Memory 3' },
+            { id: 4, src: 'Screenshot 2026-02-26 025517.jpg', label: 'Memory 4' },
+            { id: 5, src: 'Screenshot 2026-02-26 025533.png', label: 'Memory 5' },
+            { id: 6, src: 'Screenshot 2026-02-26 025616.jpg', label: 'Memory 6' },
+            { id: 7, src: 'Screenshot 2026-02-26 025635.png', label: 'Memory 7' },
+            { id: 8, src: 'Screenshot 2026-02-26 025654.jpg', label: 'Memory 8' },
+            { id: 9, src: 'Screenshot 2026-02-26 025857.jpg', label: 'Memory 9' },
+            { id: 10, src: 'Screenshot 2026-02-26 025917.jpg', label: 'Memory 10' }
+        ];
+
+        const canvas = document.getElementById('photo-canvas');
+
+        photoData.forEach((item) => {
+            const container = document.createElement('div');
+            container.className = 'scattered-photo';
+            
+            // Randomly position on screen
+            const x = Math.random() * (window.innerWidth - 220);
+            const y = Math.random() * (window.innerHeight - 220);
+            const rotation = (Math.random() - 0.5) * 40;
+            
+            container.style.left = `${x}px`;
+            container.style.top = `${y}px`;
+            container.style.transform = `rotate(${rotation}deg)`;
+            
+            const img = document.createElement('img');
+            img.src = item.src;
+            
+            // If the local file isn't found, show a styled placeholder with the filename
+            img.onerror = () => {
+                const placeholder = document.createElement('div');
+                placeholder.className = 'img-error-placeholder';
+                placeholder.innerHTML = `Please upload:<br><strong>${item.src}</strong><br>to a web host`;
+                container.innerHTML = '';
+                container.appendChild(placeholder);
+            };
+            
+            container.appendChild(img);
+            canvas.appendChild(container);
+        });
+
+        function nextPage() {
+            const p1 = document.getElementById('page1');
+            const p2 = document.getElementById('page2');
+            p1.classList.add('hidden');
+            p2.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
